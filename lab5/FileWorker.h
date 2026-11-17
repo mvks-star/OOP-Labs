@@ -21,10 +21,23 @@ class TextFileWorker : public FileWorker {
 private:
     fstream fileStream;
     string currentFilename;
-
 public:
     TextFileWorker();
     virtual ~TextFileWorker();
+
+    void OpenFile(const string& filename, ios::openmode mode) override;
+    void WriteData(const string& data) override;
+    void ReadData() override;
+    void CloseFile() override;
+};
+
+class BinaryFileWorker : public FileWorker {
+private:
+    fstream fileStream;
+    string currentFilename;
+public:
+    BinaryFileWorker();
+    virtual ~BinaryFileWorker();
 
     void OpenFile(const string& filename, ios::openmode mode) override;
     void WriteData(const string& data) override;
