@@ -3,7 +3,6 @@
 
 using namespace std;
 
-// Шаблонна функція для інверсії елементів масиву будь-якого типу
 template <typename T>
 void InvertArray(T arr[], int size) {
     if (!arr || size <= 1) return;

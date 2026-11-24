@@ -4,7 +4,6 @@
 
 using namespace std;
 
-// Шаблонний клас "Черга" на основі зв'язаного списку
 template <typename T>
 class Queue {
 private:
@@ -48,12 +47,12 @@ public:
         }
         Node* temp = frontNode;
         T val = temp->data;
-        
+
         frontNode = frontNode->next;
         if (frontNode == nullptr) {
             rearNode = nullptr;
         }
-        
+
         delete temp;
         elementCount--;
         return val;
