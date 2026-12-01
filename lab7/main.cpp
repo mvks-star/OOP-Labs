@@ -19,7 +19,7 @@ int main() {
     int choice = -1;
 
     do {
-        cout << "\n=== STL Stack Simulation (Variant 12) ===" << endl;
+        cout << "\n=== STL Stack Simulation ===" << endl;
         cout << "1. Run Preset Dataset 1 (Balanced load: mu = 0.4, eta = 0.6)" << endl;
         cout << "2. Run Preset Dataset 2 (Heavy load:    mu = 0.75, eta = 0.25)" << endl;
         cout << "3. Enter custom parameters" << endl;

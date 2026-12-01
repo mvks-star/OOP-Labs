@@ -14,7 +14,7 @@ StackSimulator::StackSimulator(double pushProb, double popProb, int steps, int e
 }
 
 size_t StackSimulator::RunSingleExperiment() {
-    stack<int> numStack; // Контейнерний адаптер STL для зберігання чисел
+    stack<int> numStack; // Контейнер для зберігання чисел
     size_t currentMaxSize = 0;
 
     uniform_real_distribution<double> probDist(0.0, 1.0);
@@ -29,9 +29,9 @@ size_t StackSimulator::RunSingleExperiment() {
 
         // 2. Зчитування та видалення даних зі стека з імовірністю eta
         if (probDist(rng) < eta && !numStack.empty()) {
-            int topValue = numStack.top(); // Зчитування верхнього елемента
+            int topValue = numStack.top();
             (void)topValue;
-            numStack.pop();                // Вилучення зі стека
+            numStack.pop();
         }
 
         // 3. Фіксація максимально необхідного розміру стека
@@ -52,7 +52,7 @@ double StackSimulator::RunSimulation() {
         maxSizesHistory.push_back(maxInRun);
     }
 
-    // Обхід вектора результатів за допомогою константного ітератора STL
+    // Обхід вектора результатів
     size_t sumOfMaxSizes = 0;
     for (vector<size_t>::const_iterator it = maxSizesHistory.begin(); it != maxSizesHistory.end(); ++it) {
         sumOfMaxSizes += *it;
